@@ -5,6 +5,7 @@ export function ValiderChamps() {
     const Exposition = document.getElementById("Exposition").value;
     const Quantité = document.getElementById("Quantité").value;
     const Prix = document.getElementById("Prix").value;
+    const watering = document.querySelector('input[name="watering"]:checked') ;
     const image = document.getElementById("image").value;
     const message_form = document.getElementById("message-form");
     const message_nom = document.getElementById("message-nom");
@@ -12,8 +13,15 @@ export function ValiderChamps() {
     const message_Quantité = document.getElementById("message-Quantité");
     const message_Prix = document.getElementById("message-Prix");
     const message_image = document.getElementById("message-image");
+    
+    message_form.textContent = "";
+    message_nom.textContent = "";
+    message_nom_scientifique.textContent = "";
+    message_Quantité.textContent = "";
+    message_Prix.textContent = "";
+    message_image.textContent = "";
 
-    if (!nom || !nom_plante_scientifique || !Catégorie || !Exposition || !Quantité || !Prix || !image) {
+    if (!nom || !nom_plante_scientifique || !Catégorie || !Exposition || !Quantité || !Prix || !watering.value  || !image) {
         message_form.textContent = "Remplire tous les champs ...";
         message_form.className = "text-[#b11313]";
         return false;
@@ -45,6 +53,6 @@ export function ValiderChamps() {
         return false;
     }
     message_image.textContent = "";
-    return true;
+    return {name: nom , scientificName:nom_plante_scientifique , category:Catégorie , exposition:Exposition , watering:watering.value , quantity:Quantité , price:Prix , image:image};
 
 }
