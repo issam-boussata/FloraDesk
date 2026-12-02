@@ -1,5 +1,5 @@
 import { setPlants_local } from "../js/service.js";
-import { Plants } from "./app.js";
+import { store } from "./store.js";
 
 export function AfficherPlants(plants) {
     const cartes = document.getElementById("cartes");
@@ -37,10 +37,13 @@ export function AfficherPlants(plants) {
         btn_supprimer.addEventListener("click", () => {
             SupprimerPlante(plant.id)
         })
+        btn_modifier.addEventListener("click", () => {
+            Remplire_form(plant) ;
+        })
 
 
         containner_plant.className = "bg-[#FFFFFF] relative border rounded-xl ";
-        image.className = "rounded-t-xl ";
+        image.className = "rounded-t-xl h-[389.775px] w-full ";
         message_cretique.className = `absolute top-1 right-3 rounded-md px-4 text-[#FFFFFF] ${plant.quantity > 5 ? "bg-[#247A45]" : "bg-[#da0000c0]"}`;
         div_content.className = "px-4 my-3 space-y-4";
         div_names.className = " flex justify-between ";
@@ -62,17 +65,49 @@ export function AfficherPlants(plants) {
 
 
 function SupprimerPlante(plante_id) {
-    let plants = Plants.filter(plante => plante.id != plante_id);
-    setPlants_local(plants);
+    store.Plants = store.Plants.filter(plante => String(plante.id) !== String(plante_id));
+    setPlants_local(store.Plants);
 
     const message_cartes = document.getElementById("message-cartes");
 
-    message_cartes.textContent = "cette plante est S avec sacces";
+    message_cartes.textContent = "cette plante est SUpprimer avec sacces";
     message_cartes.className = "text-[#072b06] bg-[#116d0d2a]";
+
+    AfficherPlants(store.Plants);
+
     setTimeout(() => {
         message_cartes.textContent = "";
         document.getElementById("dialog").close();
     }, 3000)
 
-    AfficherPlants(plants);
+}
+
+
+function Remplire_form(plante) {
+
+    document.getElementById("dialog").showModal();
+    document.getElementById("titre_form").textContent = "Modifier une plante";
+    document.getElementById("button-ajouter").setAttribute("hidden", "");
+    document.getElementById("button-modifier").removeAttribute("hidden");
+
+    const nom = document.getElementById("nom-plante");
+    const nom_plante_scientifique = document.getElementById("nom-plante-scientifique");
+    const Catégorie = document.getElementById("Catégorie");
+    const Exposition = document.getElementById("Exposition");
+    const Quantité = document.getElementById("Quantité");
+    const Prix = document.getElementById("Prix");
+    const watering = document.querySelector(`input[name="watering"][value="${plante.watering}"]`);
+    const image = document.getElementById("image");
+
+    store.plante_id_modifier = plante.id ;
+
+    nom.value = plante.name;
+    nom_plante_scientifique.value = plante.scientificName;
+    Catégorie.value = plante.category;
+    Exposition.value = plante.exposition;
+    Quantité.value = plante.quantity;
+    Prix.value = plante.price;
+    image.value = plante.image;
+    if(watering) watering.checked = true ;
+
 }
