@@ -42,7 +42,7 @@ function AfficherMeteo(meteo_donnés) {
         document.getElementById("chargement-meteo").setAttribute("hidden", "");
         document.getElementById("message-error-meteo").removeAttribute("hidden");
         
-    } else {
+    } else { 
         
         const temperature_2m = document.getElementById("temperature_2m");
         const wind = document.getElementById("wind");
