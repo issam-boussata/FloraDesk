@@ -1,3 +1,4 @@
+import { getVille_local , setville_local } from "./service.js";
 // obtenire latitude et longitude de la ville rechercher
 async function getLocation(ville) {
     try {
@@ -37,13 +38,21 @@ async function getTempérature(location) {
 // Afficher la meteo de la ville 
 function AfficherMeteo(meteo_donnés) {
 
-    if (!meteo_donnés.temperature) {
-        document.getElementById("afficher-meteo").setAttribute("hidden" , "");
+    if (meteo_donnés === "vilee introuvable") {
+        document.getElementById("afficher-meteo").setAttribute("hidden", "");
+        document.getElementById("chargement-meteo").setAttribute("hidden", "");
+        document.getElementById("message-error-meteo").setAttribute("hidden", "");
+        document.getElementById("ville-introuvable").removeAttribute("hidden");
+    }
+    else if (!meteo_donnés ) {
+        document.getElementById("afficher-meteo").setAttribute("hidden", "");
         document.getElementById("chargement-meteo").setAttribute("hidden", "");
         document.getElementById("message-error-meteo").removeAttribute("hidden");
-        
-    } else { 
-        
+        document.getElementById("ville-introuvable").setAttribute("hidden" , "");
+
+
+    } else {
+
         const temperature_2m = document.getElementById("temperature_2m");
         const wind = document.getElementById("wind");
         const Precipitation = document.getElementById("Precipitation");
@@ -51,11 +60,13 @@ function AfficherMeteo(meteo_donnés) {
         const date = document.getElementById("date");
         const conseil = document.getElementById("conseil");
         const temperature_icon = document.getElementById("temperature-icon");
-        
-        
-        document.getElementById("message-error-meteo").setAttribute("hidden","");
+
+
+        document.getElementById("message-error-meteo").setAttribute("hidden", "");
         document.getElementById("afficher-meteo").removeAttribute("hidden");
         document.getElementById("chargement-meteo").setAttribute("hidden", "");
+        document.getElementById("ville-introuvable").setAttribute("hidden", "");
+
 
         temperature_2m.textContent = meteo_donnés.temperature.current.temperature_2m + " " + meteo_donnés.temperature.current_units.temperature_2m;
         wind.textContent = meteo_donnés.temperature.current.wind_speed_10m + " " + meteo_donnés.temperature.current_units.wind_speed_10m;
@@ -70,19 +81,19 @@ function AfficherMeteo(meteo_donnés) {
         });
 
         // afficher conseil
-        temperature_icon.className = "fa-solid fa-cloud-sun fa-float text-[200px] text-[#F59E0B]";
+        temperature_icon.className = "fa-solid fa-cloud-sun fa-float text-[100px] md:text-[200px] lg:text-[200px] text-[#F59E0B]  ";
 
         conseil.textContent = "Le temps est favorable : continuez l'entretien habituel. ";
 
-        if (35 <= Number(meteo_donnés.temperature.current.temperature_2m)) {
+        if (30 <= Number(meteo_donnés.temperature.current.temperature_2m)) {
 
             conseil.textContent = "Il fait très chaud : arrosez les plantes si nécessaire. ";
-            temperature_icon.className = "fa-solid fa-sun fa-float text-[#ffd43b] text-9xl";
+            temperature_icon.className = "fa-solid fa-sun fa-float text-[#ffd43b] ttext-[100px] md:text-[200px] lg:text-[200px]";
 
         } else if (Number(meteo_donnés.temperature.current.temperature_2m) <= 4) {
 
             conseil.textContent = "Il fait très froid : protégez les plantes. ";
-            temperature_icon.className = "fa-regular fa-snowflake text-9xl";
+            temperature_icon.className = "fa-regular fa-snowflake text-[100px] md:text-[200px] lg:text-[200px]";
         }
 
         if (5 <= Number(meteo_donnés.temperature.current.precipitation)) {
@@ -97,9 +108,13 @@ function AfficherMeteo(meteo_donnés) {
 
 
 // fonction init 
-export async function ObtenirMeteo(ville = "Youssoufia") {
+export async function ObtenirMeteo(ville = getVille_local() || "Youssoufia") {
+    if (ville.trim() === "" ) {
+        ville = getVille_local() || "Youssoufia" ;
+    }
 
     const data = await getLocation(ville);
+    console.log(ville);
 
     if (data.results) {
 
@@ -107,11 +122,26 @@ export async function ObtenirMeteo(ville = "Youssoufia") {
 
         const temperature = await getTempérature(location);
 
-        const meteo_donnés = {temperature : temperature , ville : (data.results[0].country + " / " + data.results[0].name) }
+        if (!temperature) {
+            
+            AfficherMeteo(temperature);
+        }else {
 
-        AfficherMeteo(meteo_donnés);
+            const meteo_donnés = { temperature: temperature, ville: (data.results[0].country + " / " + data.results[0].name) }
+
+            setville_local(data.results[0].name)
+    
+            AfficherMeteo(meteo_donnés);
+        }
 
 
-    } 
+
+    } else if (data.generationtime_ms) {
+        AfficherMeteo("vilee introuvable");
+
+    } else {
+        AfficherMeteo(false);
+
+    }
 }
 

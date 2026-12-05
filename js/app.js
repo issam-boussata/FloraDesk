@@ -23,7 +23,7 @@ async function getPlants() {
     }
 }
 
-// Sshow dialog
+// Show dialog
 document.getElementById("Ajouter_plante").addEventListener("click", () => {
     document.getElementById("dialog").showModal();
     document.getElementById("titre_form").textContent = "Ajouter une plante";
@@ -185,7 +185,7 @@ document.getElementById("button-modifier").addEventListener("click", () => {
 
 // rechercher une ville pour get meteo
 document.getElementById("ville").addEventListener("input", (e) => {
-    ObtenirMeteo(e.target.value);
+    ObtenirMeteo((e.target.value).trim());
 })
 
 // ============ filtrage ===========
@@ -211,13 +211,17 @@ document.getElementById("Renitialiser").addEventListener("click", () => {
 async function init() {
     store.Plants = getPlants_local() || await getPlants();
     if (store.Plants) {
+        // fonction d'afficher tableau de bord
         statistique(store.Plants);
+        // enregesrer les plantes en localStorage
         setPlants_local(store.Plants)
     }
+
+    // afficher les plantes
     AfficherPlants(store.Plants);
 
 
-    // meteo
+    // afficher meteo
     ObtenirMeteo();
 
 }

@@ -23,7 +23,7 @@ export function AfficherPlants(plants_data) {
     cartes.innerHTML = "";
     const total_plants = document.getElementById("total-plants");
     total_plants.textContent = plants.length + " plante " ;
-    total_plants.className = "bg-[#5c756e] text-lg px-3 rounded-2xl";
+    total_plants.className = "bg-[#299444] text-lg px-3 rounded-2xl";
 
 
     if (plants.length == 0) {
@@ -74,7 +74,7 @@ export function AfficherPlants(plants_data) {
             })
 
 
-            containner_plant.className = "bg-[#FFFFFF] relative border rounded-xl ";
+            containner_plant.className = "bg-[#FFFFFF] relative border border-[#E5EAE4] rounded-xl ";
             image.className = "rounded-t-xl h-[389.775px] w-full ";
             message_cretique.className = `absolute top-1 right-3 rounded-md px-4 text-[#FFFFFF] ${plant.quantity > 5 ? "bg-[#247A45]" : "bg-[#da0000c0]"}`;
             div_content.className = "px-4 my-3 space-y-4";
