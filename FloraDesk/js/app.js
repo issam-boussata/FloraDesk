@@ -125,14 +125,15 @@ document.getElementById("Prix").addEventListener("input", (e) => {
 document.getElementById("image").addEventListener("input", (e) => {
     const message_image = document.getElementById("message-image");
     if (!(e.target.value)) {
-        message_image.textContent = "l'image de plante est oblegatoire";
-        store.check_valide_champs.valid_image = false ;
-    } else if (!(/^\https:\/\//.test(e.target.value))) {
+        message_image.textContent = "image est optionnelle";
+        message_image.className = "text-[#3C463F]" ;
+        store.check_valide_champs.valid_image = true ;
+    } else if (!(/^https:\/\//.test(e.target.value))) {
         message_image.textContent = "le lien d'image doit commencer par https://...";
+        message_image.className = "text-[#e11212]" ;
         store.check_valide_champs.valid_image = false ;
     }else {
         message_image.textContent = "" ;
-        store.check_valide_champs.valid_image = true ;
     }
 })
 
@@ -140,18 +141,24 @@ document.getElementById("image").addEventListener("input", (e) => {
 document.getElementById("formulaire").addEventListener("submit", (e) => {
     e.preventDefault();
     if (ValiderChamps()) {
+        console.log(ValiderChamps());
+        // store.Plants.push(ValiderChamps());
         store.Plants.unshift(ValiderChamps());
+        console.log(store.Plants);
         setPlants_local(store.Plants);
         statistique(store.Plants);
         AfficherPlants(store.Plants);
+        
+        console.log(store.Plants);
 
-        document.getElementById("dialog").close();
+        closeForm();
 
         const message_cartes = document.getElementById("message-cartes");
         message_cartes.textContent = "cette plante est Ajouter avec sacces";
-        message_cartes.className = "text-[#072b06] bg-[#116d0d2a]";
+        message_cartes.className = "text-[#072b06] p-6 bg-[#116d0d2a]";
         setTimeout(() => {
             message_cartes.textContent = "";
+            message_cartes.className = "";
         }, 3000)
     }
 })
@@ -166,17 +173,18 @@ document.getElementById("button-modifier").addEventListener("click", () => {
 
     let newPlants = store.Plants.map(plant => plant.id === store.plante_id_modifier ? ValiderChamps() : plant);
     store.Plants = newPlants;
+
     setPlants_local(store.Plants);
 
-    const message_cartes = document.getElementById("message-cartes");
-
-    document.getElementById("dialog").close();
     AfficherPlants(store.Plants);
     statistique(store.Plants);
+    closeForm();
+    const message_cartes = document.getElementById("message-cartes");
     message_cartes.textContent = "cette plante est Modifier avec sacces";
-    message_cartes.className = "text-[#072b06] bg-[#116d0d2a]";
+    message_cartes.className = "text-[#072b06] p-6 bg-[#116d0d2a]";
     setTimeout(() => {
         message_cartes.textContent = "";
+        message_cartes.className = "";
     }, 3000)
 
 
