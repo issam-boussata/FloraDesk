@@ -1,5 +1,5 @@
 import { setPlants_local } from "../js/service.js";
-import { store } from "./store.js";
+import { store } from "../data/store.js";
 import { gererPlants } from "./filters.js";
 import { statistique } from "./dashboard.js";
 

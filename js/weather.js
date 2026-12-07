@@ -9,6 +9,7 @@ async function getLocation(ville) {
             throw new Error("http error ");
         }
 
+        
         return await res.json();
 
     } catch (error) {
@@ -114,7 +115,6 @@ export async function ObtenirMeteo(ville = getVille_local() || "Youssoufia") {
     }
 
     const data = await getLocation(ville);
-    console.log(ville);
 
     if (data.results) {
 

@@ -1,4 +1,5 @@
-export function statistique(plants) {
+export function statistique(plantes) {
+    let plants = [...plantes]
     // total reference
     const totales = document.getElementById("totale");
     const pourcentage_totale_graphique = document.getElementById("pourcentage-totale-graphique");
