@@ -141,16 +141,12 @@ document.getElementById("image").addEventListener("input", (e) => {
 document.getElementById("formulaire").addEventListener("submit", (e) => {
     e.preventDefault();
     if (ValiderChamps()) {
-        console.log(ValiderChamps());
         // store.Plants.push(ValiderChamps());
         store.Plants.unshift(ValiderChamps());
-        console.log(store.Plants);
         setPlants_local(store.Plants);
         statistique(store.Plants);
         AfficherPlants(store.Plants);
         
-        console.log(store.Plants);
-
         closeForm();
 
         const message_cartes = document.getElementById("message-cartes");

@@ -13,24 +13,27 @@
     <title>FloraDesk</title>
 </head>
 
-<body class="p-4 lg:px-10 bg-[#F6F5EF] ">
-    <header class="flex justify-between my-6 ">
-        <div class="text-[#174C3A] font-bold text-2xl lg:text-4xl"><span
-                class="bg-[#174C3A] p-1.5 rounded-t-xl rounded-br-2xl"><i
-                    class="  text-[#FFFFFF]   fa-solid fa-leaf"></i></span> FloraDesk</div>
-        <nav>
-            <ul class=" gap-24 hidden md:flex text-2xl text-[#46564C] ">
-                <li><a href="#">Tableau de bord</a></li>
-                <li><a href="#">Météo</a></li>
-                <li><a href="#">Inventaire</a></li>
-            </ul>
-            <span class="block md:hidden">
+<body class="p-4 lg:px-10 bg-[#F6F5EF]  ">
+    <div class="fixed w-full right-0 left-0 top-0 z-99 bg-[#F6F5EF]">
 
-                <i class="fa-solid fa-bars "></i>
-            </span>
-        </nav>
-    </header>
-    <main class="space-y-20 py-15">
+        <header class="flex justify-between z-1 border-b py-6 mx-4 lg:mx-10">
+            <div class="text-[#174C3A] font-bold text-2xl lg:text-4xl"><span
+                    class="bg-[#174C3A] p-1.5 rounded-t-xl rounded-br-2xl"><i
+                        class="  text-[#FFFFFF]   fa-solid fa-leaf"></i></span> FloraDesk</div>
+            <nav>
+                <ul class=" gap-24 hidden md:flex text-2xl text-[#46564C] ">
+                    <li><a href="#Tableau_bord">Tableau de bord</a></li>
+                    <li><a href="#meteo-agricole">Météo</a></li>
+                    <li><a href="#Inventaire">Inventaire</a></li>
+                </ul>
+                <span class="block md:hidden">
+
+                    <i class="fa-solid fa-bars "></i>
+                </span>
+            </nav>
+        </header>
+    </div>
+    <main class="space-y-20 pt-30 py-15">
 
         <!-- hero section -->
         <section class="bg#E8EEE5] space-y-5 rounded-lg p-4">
@@ -96,7 +99,7 @@
             </article>
         </section>
         <!-- meteo section -->
-        <section class="space-y-5">
+        <section id="meteo-agricole" class="space-y-5">
             <h6 class="text-[#2B6149]">Météo agricole</h6>
             <h2 class="text-[#173D32] font-bold text-3xl">Météo de votre pépinière</h2>
             <div class=" space-y-5 md:flex md:justify-between">
@@ -124,7 +127,7 @@
                 <!-- // ville introuvable -->
                 <div hidden id="ville-introuvable" class="w-fit mx-auto my-10 text-center">
                     <i class="fa-solid fa-map-location-dot text-4xl"></i>
-                    <h3 class="text-[#123D2A] font-bold text-2xl"> Cette ville n'existe pas  ...</h3>
+                    <h3 class="text-[#123D2A] font-bold text-2xl"> Cette ville n'existe pas ...</h3>
                     <p class="text-[#3C463F] text-lg">Veuillez rechercher à une autre ville.</p>
                 </div>
                 <!-- // afficher meteo -->
@@ -157,7 +160,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="flex gap-5 items-center lg:col-span-2 rounded-xl my-8 p-3 text-[#247A45] bg-[#d6f1e1]">
+                        <div
+                            class="flex gap-5 items-center lg:col-span-2 rounded-xl my-8 p-3 text-[#247A45] bg-[#d6f1e1]">
                             <i class="fa-solid fa-seedling"></i>
                             <hr class="border h-10">
                             <p><b>Conciel : </b><span id="conseil"></span></p>
@@ -271,7 +275,7 @@
             </dialog>
         </section>
         <!-- Plants section -->
-        <section class="space-y-6 my-6">
+        <section id="Inventaire" class="space-y-6 my-6">
             <h2 class="text-[#173D32] font-bold text-3xl">Votre collection végétale <span id="total-plants"></span></h2>
             <div class="md:flex md:justify-between space-y-5">
                 <p class="text-[#3C463F] text-xl">Retrouvez et gérez facilement toutes les plantes de votre pépinière.

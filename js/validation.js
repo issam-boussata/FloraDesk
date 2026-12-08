@@ -8,7 +8,7 @@ export function ValiderChamps() {
     const Quantité = document.getElementById("Quantité").value;
     const Prix = document.getElementById("Prix").value;
     const watering = document.querySelector('input[name="watering"]:checked') ;
-    const image = document.getElementById("image").value;
+    let image = document.getElementById("image").value;
     const message_form = document.getElementById("message-form");
     const message_nom = document.getElementById("message-nom");
     const message_nom_scientifique = document.getElementById("message-nom-scientifique");
@@ -17,13 +17,13 @@ export function ValiderChamps() {
     const message_watering = document.getElementById("message-watering");
     const message_image = document.getElementById("message-image");
     
-    message_form.textContent = "";
-    message_nom.textContent = "";
-    message_nom_scientifique.textContent = "";
-    message_Quantité.textContent = "";
-    message_Prix.textContent = "";
-    message_image.textContent = "";
-    message_watering.textContent = "";
+    // message_form.textContent = "";
+    // message_nom.textContent = "";
+    // message_nom_scientifique.textContent = "";
+    // message_Quantité.textContent = "";
+    // message_Prix.textContent = "";
+    // message_image.textContent = "";
+    // message_watering.textContent = "";
     
     
     
@@ -70,16 +70,20 @@ export function ValiderChamps() {
     if (!image.value) {
         image = "https://i.pinimg.com/736x/f9/8e/a9/f98ea9802e05940138c9768839915665.jpg";
         store.check_valide_champs.valid_image = true ;
+    }else if((/^https:\/\//.test(e.target.value))){
+
+        store.check_valide_champs.valid_image = true ;
+    }else {
+
+        store.check_valide_champs.valid_image = false ;
     }
-    store.check_valide_champs.valid_image = true ;
     
     if (!store.check_valide_champs.valid_nom || !store.check_valide_champs.valid_nom_plante_scientifique || !store.check_valide_champs.valid_Catégorie || !store.check_valide_champs.valid_Exposition || !store.check_valide_champs.valid_Quantité || !store.check_valide_champs.valid_Prix  || !store.check_valide_champs.valid_watering || !store.check_valide_champs.valid_image) {
         message_form.textContent = "vous devez Remplire tous les champs ...";
         message_form.className = "text-[#b11313]";
         return false;
     }
-    
-    
+        
     return { id:crypto.randomUUID() , name: nom , scientificName:nom_plante_scientifique , category:Catégorie , exposition:Exposition , watering:watering.value , quantity:Quantité , price:Prix , image:image};
     
 }
