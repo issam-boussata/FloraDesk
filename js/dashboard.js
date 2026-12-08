@@ -26,7 +26,7 @@ export function statistique(plantes) {
     let valeur_unités = plants.reduce((somme , plant) => Number(somme) + (Number(plant.quantity) * Number(plant.price)) , 0) ;
     totales_unité_value.textContent = valeur_unités + " DH" ;
     let value_top3 = plants.sort((a , b)=> b.price - a.price ) ;
-    value_top3 = value_top3[0].price + value_top3[1].price + value_top3[2].price
+    value_top3 = Number(value_top3[0].price) + Number(value_top3[1].price) + Number(value_top3[2].price)
     pourcentage_top3.textContent = value_top3 + " DH";      
     pourcentage_top3_graphique.className = ` bg-[#367A58] h-2 rounded-2xl w-[${(value_top3 * 100)/valeur_unités}%]`   
 

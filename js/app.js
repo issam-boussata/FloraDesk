@@ -4,7 +4,6 @@ import { ValiderChamps } from "./validation.js";
 import { store } from "../data/store.js";
 import { statistique } from "./dashboard.js";
 import { ObtenirMeteo } from "./weather.js";
-import { gererPlants } from "./filters.js";
 
 
 
@@ -138,11 +137,14 @@ document.getElementById("image").addEventListener("input", (e) => {
 })
 
 // ajouter une plante
-document.getElementById("formulaire").addEventListener("submit", (e) => {
+document.getElementById("formulaire").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (ValiderChamps()) {
+    const nouvellPlante = await ValiderChamps()
+    
+    if (nouvellPlante) {
+
         // store.Plants.push(ValiderChamps());
-        store.Plants.unshift(ValiderChamps());
+        store.Plants.unshift(nouvellPlante);
         setPlants_local(store.Plants);
         statistique(store.Plants);
         AfficherPlants(store.Plants);
@@ -160,14 +162,18 @@ document.getElementById("formulaire").addEventListener("submit", (e) => {
 })
 
 // Modifier Plante
-document.getElementById("button-modifier").addEventListener("click", () => {
+document.getElementById("button-modifier").addEventListener("click", async () => {
 
-    if (!ValiderChamps()) return;
+    const nouvellPlante = await ValiderChamps()
+
+    if (!nouvellPlante) return;
 
     if (store.plante_id_modifier === null) return;
 
+    nouvellPlante.id = store.plante_id_modifier ;
 
-    let newPlants = store.Plants.map(plant => plant.id === store.plante_id_modifier ? ValiderChamps() : plant);
+
+    let newPlants = store.Plants.map(plant => plant.id === store.plante_id_modifier ? nouvellPlante : plant);
     store.Plants = newPlants;
 
     setPlants_local(store.Plants);

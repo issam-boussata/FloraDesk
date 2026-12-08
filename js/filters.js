@@ -1,13 +1,11 @@
-import { store } from "../data/store.js";
-import { AfficherPlants } from './plants.js';
 
 
-function rechercher(Plants_filter, searsh) {
+function rechercher(Plants_filter, searsh) {    
 
     return Plants_filter.filter(Plant =>
-        Plant.name.toLowerCase().includes(searsh.trim().toLowerCase())
+        (Plant.name || "").toLowerCase().includes(searsh.trim().toLowerCase())
         ||
-        Plant.scientificName.toLowerCase().includes(searsh.trim().toLowerCase())
+        (Plant.scientificName || "").toLowerCase().includes(searsh.trim().toLowerCase())
 
     )
 
@@ -18,7 +16,7 @@ function filterCategorie(Plants_filter, categorie) {
 
     if (categorie === "tous") return Plants_filter;
 
-    return Plants_filter.filter(Plant => Plant.category.toLowerCase() == categorie.toLowerCase())
+    return Plants_filter.filter(Plant => (Plant.category.trim() === "") || (Plant.category.toLowerCase() == categorie.toLowerCase()))
 
 }
 
